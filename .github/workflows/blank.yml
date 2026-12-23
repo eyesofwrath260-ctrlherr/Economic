@@ -36,3 +36,4 @@ jobs:
         with:
           tag_name: Hello
           files: build/Georgia-Open-World.apk
+          overwrite_files: true
