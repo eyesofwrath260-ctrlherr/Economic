@@ -1,0 +1,4 @@
+Georgia Open World
+Build: Expanded Prototype 0.4
+Engine: Godot 4.3+
+Status: Source project; run validation in Godot Editor/Engine.
