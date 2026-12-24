@@ -57,6 +57,7 @@ jobs:
         run: |
           export HOME=/github/home
           mkdir -p mooVERSE/build
+          godot --headless --editor --path mooVERSE --quit
           godot --headless --verbose --path mooVERSE \
             --export-debug "Android" mooVERSE/build/mooVERSE.apk
 
