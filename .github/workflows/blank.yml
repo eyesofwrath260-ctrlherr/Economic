@@ -53,16 +53,27 @@ jobs:
           godot --headless --verbose --editor --quit
           godot --headless --verbose --export-debug "Android" build/Georgia-Open-World.apk
 
+      - name: Export mooVERSE Android APK
+        run: |
+          export HOME=/github/home
+          mkdir -p mooVERSE/build
+          godot --headless --verbose --path mooVERSE \
+            --export-debug "Android" mooVERSE/build/mooVERSE.apk
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Georgia-Open-World-APK
-          path: build/Georgia-Open-World.apk
+          name: Android-APKs
+          path: |
+            build/Georgia-Open-World.apk
+            mooVERSE/build/mooVERSE.apk
           if-no-files-found: error
 
       - name: Attach APK to Hello release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: Hello
-          files: build/Georgia-Open-World.apk
+          files: |
+            build/Georgia-Open-World.apk
+            mooVERSE/build/mooVERSE.apk
           overwrite_files: true
