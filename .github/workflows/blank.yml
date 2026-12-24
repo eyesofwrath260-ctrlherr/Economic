@@ -11,7 +11,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     container:
       image: barichello/godot-ci:4.3
 
@@ -22,7 +22,9 @@ jobs:
         run: mkdir -p build
 
       - name: Export Android APK
-        run: godot --headless --verbose --export-debug "Android" build/Georgia-Open-World.apk
+        run: |
+          godot --headless --verbose --editor --quit
+          godot --headless --verbose --export-debug "Android" build/Georgia-Open-World.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
