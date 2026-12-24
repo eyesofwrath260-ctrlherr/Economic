@@ -3,7 +3,7 @@ name: Build Android APK
 on:
   push:
     branches: ["main"]
-  workflow_dispatch:
+  workflow_dispatch: {}
 
 permissions:
   contents: write
@@ -36,16 +36,14 @@ jobs:
         run: |
           export HOME=/github/home
           mkdir -p "$HOME/.config/godot"
-          godot --headless --editor --quit
           settings="$HOME/.config/godot/editor_settings-4.tres"
-          cat >> "$settings" <<'EOF'
-
-export/android/android_sdk_path = "/usr/lib/android-sdk"
-export/android/java_sdk_path = "/usr/lib/jvm/java-17-openjdk-amd64"
-export/android/debug_keystore = "/github/home/.android/debug.keystore"
-export/android/debug_keystore_user = "androiddebugkey"
-export/android/debug_keystore_pass = "android"
-EOF
+          touch "$settings"
+          printf '%s\n' \
+            'export/android/android_sdk_path = "/usr/lib/android-sdk"' \
+            'export/android/java_sdk_path = "/usr/lib/jvm/java-17-openjdk-amd64"' \
+            'export/android/debug_keystore = "/github/home/.android/debug.keystore"' \
+            'export/android/debug_keystore_user = "androiddebugkey"' \
+            'export/android/debug_keystore_pass = "android"' >> "$settings"
           godot --headless --verbose --editor --quit
           godot --headless --verbose --export-debug "Android" build/Georgia-Open-World.apk
 
