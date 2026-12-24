@@ -19,10 +19,33 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Prepare export directory
-        run: mkdir -p build
+        run: |
+          mkdir -p build
+          mkdir -p /github/home/.local/share/godot/export_templates
+          cp -a /root/.local/share/godot/export_templates/4.3.stable \
+            /github/home/.local/share/godot/export_templates/
+          mkdir -p /github/home/.android
+          keytool -genkeypair -v \
+            -keystore /github/home/.android/debug.keystore \
+            -storepass android -keypass android \
+            -alias androiddebugkey -keyalg RSA -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
 
       - name: Export Android APK
         run: |
+          export HOME=/github/home
+          mkdir -p "$HOME/.config/godot"
+          godot --headless --editor --quit
+          settings="$HOME/.config/godot/editor_settings-4.tres"
+          cat >> "$settings" <<'EOF'
+
+export/android/android_sdk_path = "/usr/lib/android-sdk"
+export/android/java_sdk_path = "/usr/lib/jvm/java-17-openjdk-amd64"
+export/android/debug_keystore = "/github/home/.android/debug.keystore"
+export/android/debug_keystore_user = "androiddebugkey"
+export/android/debug_keystore_pass = "android"
+EOF
           godot --headless --verbose --editor --quit
           godot --headless --verbose --export-debug "Android" build/Georgia-Open-World.apk
 
