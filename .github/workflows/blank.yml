@@ -59,7 +59,7 @@ jobs:
           mkdir -p mooVERSE/build
           godot --headless --editor --path mooVERSE --quit
           godot --headless --verbose --path mooVERSE \
-            --export-debug "Android" mooVERSE/build/mooVERSE.apk
+            --export-debug "Android" build/mooVERSE.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
