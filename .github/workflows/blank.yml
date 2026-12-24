@@ -21,9 +21,11 @@ jobs:
       - name: Prepare export directory
         run: |
           mkdir -p build
+          apt-get update -qq
+          apt-get install -y -qq wget unzip ca-certificates
           template_dir=/github/home/.local/share/godot/export_templates/4.3.stable
           mkdir -p "$template_dir"
-          curl -L --retry 3 -o /tmp/godot-templates.tpz \
+          wget -O /tmp/godot-templates.tpz \
             https://github.com/godotengine/godot-builds/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz
           unzip -q /tmp/godot-templates.tpz -d /tmp/godot-templates
           cp -a /tmp/godot-templates/templates/. "$template_dir/"
