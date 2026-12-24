@@ -36,6 +36,7 @@ jobs:
         run: |
           export HOME=/github/home
           mkdir -p "$HOME/.config/godot"
+          godot --headless --editor --quit
           settings="$HOME/.config/godot/editor_settings-4.tres"
           touch "$settings"
           printf '%s\n' \
